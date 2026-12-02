@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimplificaContrato.com.br | Inteligência Artificial para Análise de Contratos</title>
+    <meta name="description" content="Analise qualquer contrato de adesão ou instrumento de confissão de dívida com Inteligência Artificial. Tradução do juridiquês, semáforo de riscos (CDC, CPC, CC) e conexão ética com advogados OAB.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090D16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#1E3A8A',
+                            600: '#2563EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-900 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR FIXA ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo com Domínio .com.br -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scale-balanced text-lg text-amber-400"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy-900 leading-none">
+                            Simplifica<span class="text-navy-700">Contrato</span><span class="text-xs font-bold text-amber-600">.com.br</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase mt-0.5">Inteligência Jurídica & Acesso à Informação</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#analisador" class="hover:text-navy-700 transition-colors font-semibold text-navy-900">Analisador IA</a>
+                    <a href="#como-funciona" class="hover:text-navy-700 transition-colors">Como Funciona</a>
+                    <a href="#eixos" class="hover:text-navy-700 transition-colors">Os 3 Eixos</a>
+                    <a href="#planos" class="hover:text-navy-700 transition-colors">Planos Advocacia</a>
+                    <a href="#etica-lgpd" class="hover:text-navy-700 transition-colors">Ética & LGPD</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#analisador" class="hidden sm:inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xs"></i>
+                        Analisar Contrato Agora
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#analisador" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-navy-700 bg-blue-50/70">Analisador IA em Tempo Real</a>
+            <a href="#como-funciona" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Como Funciona</a>
+            <a href="#eixos" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Os 3 Eixos</a>
+            <a href="#planos" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Planos Advocacia</a>
+            <a href="#etica-lgpd" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Ética & LGPD</a>
+            <div class="pt-2">
+                <a href="#analisador" class="block w-full text-center bg-navy-900 text-white font-semibold px-5 py-3 rounded-xl shadow">
+                    Analisar Contrato Grátis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-navy-900 via-navy-900 to-navy-800 text-white">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-amber-500 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Coluna Esquerda -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>simplificacontrato.com.br • Democratização da Informação Jurídica</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl xl:text-[52px] leading-[1.15] tracking-tight">
+                        Compreenda qualquer contrato <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">antes de assinar</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Nossa Inteligência Artificial analisa em tempo real contratos de adesão, renegociações bancárias, serviços educacionais, planos de saúde, locações e instrumentos de confissão de dívida — traduzindo o juridiquês e alertando sobre riscos patrimoniais.
+                    </p>
+
+                    <!-- Botões CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#analisador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            Analisar Meu Contrato Agora
+                        </a>
+                        <a href="#eixos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+                            <i class="fa-solid fa-layer-group"></i>
+                            Conhecer a Tecnologia
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> IA Generativa em Tempo Real</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Baseado no CDC, CC, CPC e LBI</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Ética OAB & LGPD</span>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Painel Visual do Semáforo -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 shadow-2xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-300">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Motor de Análise Jurídica IA</p>
+                                    <p class="text-xs text-slate-400">Classificação Automatizada por Risco</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Online</span>
+                        </div>
+
+                        <!-- Vermelho -->
+                        <div class="bg-rose-950/60 border border-rose-500/40 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-300">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span> Vermelho • Risco / Abusividade
+                                </span>
+                                <span class="text-[11px] text-rose-200/80 font-mono">CDC / CPC / LBI</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200">
+                                Identifica cláusulas nulas (venda casada, repasse de custos a PcD) ou instrumentos com força executiva direta (bloqueio SISBAJUD).
+                            </p>
+                        </div>
+
+                        <!-- Amarelo -->
+                        <div class="bg-amber-950/50 border border-amber-500/40 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Amarelo • Ponto de Atenção
+                                </span>
+                                <span class="text-[11px] text-amber-200/80 font-mono">Encargos / Prazos</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200">
+                                Destaca multas rescisórias, índices de reajuste, fidelidade contratual, assinatura eletrônica e ausência de novação.
+                            </p>
+                        </div>
+
+                        <!-- Verde -->
+                        <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Verde • Cláusula Regular
+                                </span>
+                                <span class="text-[11px] text-emerald-200/80 font-mono">Boa-fé Objetiva</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200">
+                                Disposições informativas equilibradas e compatíveis com o dever de transparência (Art. 6º, III e Art. 46 do CDC).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ANALISADOR AUTÔNOMO COM IA EM TEMPO REAL ==================== -->
+    <section id="analisador" class="py-20 bg-slate-50 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Cabeçalho -->
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-100 text-navy-700 font-semibold text-xs uppercase tracking-wider">
+                    Plataforma Autônoma • Análise em Tempo Real
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">
+                    Analisador Inteligente de Contratos
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Cole qualquer contrato ou instrumento de confissão de dívida, envie um arquivo (.txt / .pdf) ou selecione um dos modelos setoriais abaixo para uma análise jurídica completa por Inteligência Artificial.
+                </p>
+            </div>
+
+            <!-- Container Principal -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                
+                <!-- Barra de Modelos Setoriais para Teste Rápido -->
+                <div class="bg-slate-900 text-white p-5 sm:p-6 border-b border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-400"></i> Modelos de Contratos por Área (Clique para carregar e testar):
+                        </p>
+                        <span class="text-[11px] text-slate-400">Ou cole seu próprio texto livremente abaixo</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <button onclick="carregarModelo('bancario')" id="btn-mod-bancario" class="modelo-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-amber-400 transition-all group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">Bancário / Dívida</span>
+                                <i class="fa-solid fa-landmark text-xs text-slate-500 group-hover:text-amber-400"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Confissão de Dívida & Renegociação</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Força executiva, juros e novação</p>
+                        </button>
+
+                        <button onclick="carregarModelo('educacional')" id="btn-mod-educacional" class="modelo-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-rose-400 transition-all group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-rose-400 uppercase">Educacional</span>
+                                <i class="fa-solid fa-graduation-cap text-xs text-slate-500 group-hover:text-rose-400"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Prestação de Serviços Educacionais</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Material didático, inclusão LBI e multas</p>
+                        </button>
+
+                        <button onclick="carregarModelo('saude')" id="btn-mod-saude" class="modelo-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-blue-400 transition-all group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-blue-400 uppercase">Saúde / Serviços</span>
+                                <i class="fa-solid fa-heart-pulse text-xs text-slate-500 group-hover:text-blue-400"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Plano de Saúde & Assistência</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Carência, reajuste por faixa e rescisão</p>
+                        </button>
+
+                        <button onclick="carregarModelo('locacao')" id="btn-mod-locacao" class="modelo-btn text-left p-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-emerald-400 transition-all group">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold text-emerald-400 uppercase">Locação / Consumo</span>
+                                <i class="fa-solid fa-house-chimney text-xs text-slate-500 group-hover:text-emerald-400"></i>
+                            </div>
+                            <p class="text-sm font-semibold text-white">Locação Residencial & Adesão</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Garantias, benfeitorias e multa proporcional</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Principal: Input à Esquerda, Diagnóstico IA à Direita -->
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- Lado Esquerdo: Entrada de Documento -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/50 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <label for="contrato-texto" class="font-display font-bold text-navy-900 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-file-signature text-navy-700"></i> Conteúdo do Contrato
+                                </label>
+                                <button onclick="limparAnalisador()" class="text-xs font-medium text-slate-500 hover:text-rose-600 transition-colors">
+                                    <i class="fa-solid fa-eraser mr-1"></i> Limpar Tudo
+                                </button>
+                            </div>
+
+                            <!-- Upload Real de Arquivo (.txt, .pdf, imagens) -->
+                            <div class="relative">
+                                <input type="file" id="arquivo-upload" accept=".txt,.pdf,.docx" class="hidden" onchange="processarArquivoUpload(event)">
+                                <label for="arquivo-upload" class="flex items-center justify-center gap-3 w-full p-3.5 border-2 border-dashed border-slate-300 hover:border-navy-600 rounded-2xl bg-white cursor-pointer transition-colors group">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-navy-700 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-xs sm:text-sm font-semibold text-navy-900">Importar Arquivo (.TXT, .PDF ou Foto OCR)</p>
+                                        <p class="text-[11px] text-slate-500">Leitura automática do conteúdo para análise</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Feedback de Upload -->
+                            <div id="upload-status" class="hidden items-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="upload-filename">Arquivo carregado!</span>
+                            </div>
+
+                            <!-- Área de Texto Livre -->
+                            <div>
+                                <textarea id="contrato-texto" rows="12" placeholder="Cole aqui o texto integral ou as cláusulas do seu contrato de adesão, termo de parcelamento ou instrumento de confissão de dívida..." class="w-full p-4 rounded-2xl border border-slate-300 focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 text-sm text-slate-700 leading-relaxed bg-white resize-none transition-all"></textarea>
+                                <div class="flex justify-between items-center mt-1.5 text-[11px] text-slate-400">
+                                    <span id="contador-caracteres">0 caracteres</span>
+                                    <span>Suporta qualquer tipo de contrato brasileiro</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botão Principal de Análise -->
+                        <div class="space-y-2.5">
+                            <button onclick="analisarContratoComIA()" id="btn-analisar" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 hover:from-navy-800 hover:to-navy-600 text-white font-bold text-base shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2.5 transition-all transform active:scale-[0.99]">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                <span>Analisar Contrato com IA</span>
+                            </button>
+                            <p class="text-[11px] text-center text-slate-500">
+                                <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Processamento confidencial em conformidade com a LGPD (Lei 13.709/2018).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: Painel de Resultados & Chat Interativo -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 bg-white flex flex-col justify-between min-h-[580px]">
+                        
+                        <!-- Estado 1: Aguardando Documento -->
+                        <div id="estado-vazio" class="my-auto text-center max-w-md mx-auto py-12 space-y-4">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-navy-700 flex items-center justify-center mx-auto text-2xl shadow-inner">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-navy-900">Pronto para Analisar seu Contrato</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">
+                                Cole o texto de qualquer contrato no campo ao lado ou escolha um dos <strong>4 modelos setoriais</strong> acima. Nossa Inteligência Artificial identificará cláusulas críticas, traduzirá termos técnicos e apontará os fundamentos legais.
+                            </p>
+                        </div>
+
+                        <!-- Estado 2: Carregando Análise Real -->
+                        <div id="estado-loading" class="hidden my-auto text-center max-w-md mx-auto py-12 space-y-4">
+                            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-navy-700 flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy-900">Analisando cláusulas e legislação vigente...</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Confrontando disposições contratuais com a Constituição Federal, Código de Defesa do Consumidor, Código Civil, Código de Processo Civil e Lei Brasileira de Inclusão.
+                            </p>
+                        </div>
+
+                        <!-- Estado 3: Alerta de Erro Amigável -->
+                        <div id="estado-erro" class="hidden my-auto text-center max-w-md mx-auto py-10 space-y-4">
+                            <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy-900">Não foi possível concluir a leitura agora</h3>
+                            <p id="mensagem-erro" class="text-xs text-slate-600 leading-relaxed">
+                                Ocorreu uma instabilidade temporária na conexão com a Inteligência Artificial. Tente novamente em instantes.
+                            </p>
+                            <button onclick="analisarContratoComIA()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-700">
+                                Tentar Novamente
+                            </button>
+                        </div>
+
+                        <!-- Estado 4: Diagnóstico Completo -->
+                        <div id="estado-resultado" class="hidden space-y-6">
+                            <!-- Cabeçalho do Diagnóstico -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                                <div>
+                                    <span id="res-categoria" class="text-xs font-bold uppercase tracking-wider text-navy-700">Diagnóstico Jurídico IA</span>
+                                    <h3 id="res-titulo" class="font-display font-extrabold text-xl text-navy-900">Análise do Documento</h3>
+                                </div>
+                                <div id="res-badges" class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                                    <!-- Badges dinâmicos -->
+                                </div>
+                            </div>
+
+                            <!-- Tradução em Linguagem Cidadã -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-language text-navy-700"></i> Tradução em Linguagem Cidadã:
+                                </p>
+                                <p id="res-resumo" class="text-sm text-slate-700 leading-relaxed"></p>
+                            </div>
+
+                            <!-- Semáforo de Cláusulas -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Classificação das Cláusulas (Semáforo)</span>
+                                    <div class="flex items-center gap-3 text-[11px] font-semibold">
+                                        <span class="flex items-center gap-1 text-rose-700"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Crítico</span>
+                                        <span class="flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Atenção</span>
+                                        <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Regular</span>
+                                    </div>
+                                </div>
+                                <div id="res-clausulas" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                                    <!-- Cards das cláusulas gerados pela IA -->
+                                </div>
+                            </div>
+
+                            <!-- Chat Interativo em Tempo Real sobre o Contrato -->
+                            <div class="border border-slate-200 rounded-2xl bg-slate-50/80 p-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-comments text-amber-500"></i> Tire dúvidas sobre este contrato com a IA
+                                    </span>
+                                    <span class="text-[11px] text-slate-500">Chat Contextual</span>
+                                </div>
+
+                                <!-- Histórico de Mensagens -->
+                                <div id="chat-mensagens" class="space-y-2.5 max-h-44 overflow-y-auto text-xs pr-1">
+                                    <!-- Mensagens inseridas via JS -->
+                                </div>
+
+                                <!-- Perguntas Sugeridas pela IA -->
+                                <div id="chat-sugestoes" class="flex flex-wrap gap-1.5">
+                                    <!-- Botões dinâmicos -->
+                                </div>
+
+                                <!-- Formulário de Pergunta -->
+                                <form onsubmit="enviarPerguntaChatIA(event)" class="flex gap-2">
+                                    <input type="text" id="chat-input" placeholder="Pergunte qualquer coisa sobre cláusulas, multas, prazos ou direitos..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-navy-700 bg-white">
+                                    <button type="submit" id="btn-enviar-chat" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-700 text-white text-xs font-semibold transition-colors shrink-0">
+                                        Perguntar
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Rodapé do Diagnóstico: Encaminhamento Ético OAB -->
+                            <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200">
+                                <p class="text-[11px] text-slate-500 leading-snug">
+                                    Diagnóstico informativo preliminar. Precisa de revisão técnica ou defesa judicial?
+                                </p>
+                                <button onclick="abrirModalOAB()" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                    Consultar Advogado OAB
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. JORNADA DO USUÁRIO EM 4 ETAPAS ==================== -->
+    <section id="como-funciona" class="py-20 bg-white border-t border-slate-200/70 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold text-xs uppercase tracking-wider">
+                    Fluxo Simplificado
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">
+                    Jornada do Usuário em 4 Etapas
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Tecnologia projetada para transformar documentos jurídicos complexos em informações claras e acionáveis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        01
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Envio do Documento</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Cole o texto do contrato ou importe arquivos digitais e fotografias (tecnologia OCR) diretamente na plataforma web.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-700 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        02
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Análise Automatizada</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        A IA identifica obrigações, encargos financeiros, prazos, multas, condições de rescisão e força executiva do instrumento.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-navy-950 font-display font-extrabold text-lg flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        03
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Semáforo por Cores</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Resultados organizados visualmente em <span class="text-emerald-700 font-semibold">Verde</span> (regular), <span class="text-amber-700 font-semibold">Amarelo</span> (atenção) e <span class="text-rose-700 font-semibold">Vermelho</span> (risco crítico ou abusividade).
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        04
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Esclarecimento & OAB</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Converse com o assistente em linguagem natural e, caso necessário, solicite encaminhamento ético a um advogado inscrito na OAB.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. OS 3 EIXOS & FUNDAMENTAÇÃO JURÍDICA ==================== -->
+    <section id="eixos" class="py-20 bg-slate-900 text-white scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-300 font-semibold text-xs uppercase tracking-wider">
+                    Arquitetura do Ecossistema
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
+                    Os 3 Eixos do SimplificaContrato
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Combinamos Inteligência Artificial, rigor normativo e respeito integral às prerrogativas da advocacia.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Eixo 1 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl">1. Eixo de Inteligência Artificial</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Interface conversacional capaz de traduzir expressões jurídicas complexas, resumir cláusulas extensas e responder dúvidas específicas sobre as obrigações assumidas pelo contratante.
+                    </p>
+                </div>
+
+                <!-- Eixo 2 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl">2. Eixo de Análise Jurídica</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Confronta o contrato com o <strong>CDC (Arts. 6º, 39, 46, 47, 51 e 54), Código Civil (Arts. 104, 360, 361, 421 e 422), CPC (Arts. 783, 784, 829, 854 e 914), Súmula 300 STJ e LBI (Lei 13.146/2015)</strong>.
+                    </p>
+                </div>
+
+                <!-- Eixo 3 -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-7 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl">3. Eixo de Conexão Profissional</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Quando a situação ultrapassa o caráter informativo, possibilita o encaminhamento livre do usuário a advogados regularmente inscritos na OAB, em conformidade com o <strong>Provimento nº 205/2021</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Destaques Normativos -->
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-3xl p-6 sm:p-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-sm">
+                <div class="space-y-1.5">
+                    <span class="text-amber-400 font-bold uppercase text-xs">Direito à Informação</span>
+                    <p class="font-bold text-white">Arts. 6º, III e 46 do CDC</p>
+                    <p class="text-slate-400">Contratos redigidos de modo a dificultar a compreensão não obrigam o consumidor.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-rose-400 font-bold uppercase text-xs">Confissão de Dívida</span>
+                    <p class="font-bold text-white">Art. 784, III e § 4º do CPC</p>
+                    <p class="text-slate-400">Constitui título executivo extrajudicial, permitindo cobrança direta e bloqueio SISBAJUD.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-blue-400 font-bold uppercase text-xs">Confissão vs. Novação</span>
+                    <p class="font-bold text-white">Arts. 360 e 361 do Código Civil</p>
+                    <p class="text-slate-400">Sem intenção inequívoca de novar, a renegociação não impede discutir abusos da dívida original.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-emerald-400 font-bold uppercase text-xs">Inclusão & Proteção</span>
+                    <p class="font-bold text-white">Lei 13.146/2015 (Art. 28, § 1º)</p>
+                    <p class="text-slate-400">É vedada a cobrança de valores adicionais para inclusão de estudantes com deficiência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MODELO DE NEGÓCIO (FREEMIUM & PLANOS ADVOGADOS) ==================== -->
+    <section id="planos" class="py-20 bg-slate-50 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs uppercase tracking-wider">
+                    Modelo de Negócio Sustentável
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900">
+                    Gratuito para Consumidores, Completo para Advogados
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    A democratização do acesso à informação jurídica é garantida gratuitamente ao cidadão, sustentada pelo licenciamento de software de organização e triagem para a advocacia.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Card 1: Freemium Consumidores -->
+                <div class="bg-white rounded-3xl border-2 border-emerald-500/40 p-8 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-4">
+                            Consumidores • Freemium
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900">Acesso Cidadão</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-emerald-600">Gratuito</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-2">
+                            Compreensão inicial de contratos e alertas preventivos sem custo.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span>Análise simplificada de contratos de adesão</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span>Classificação visual por semáforo de riscos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span>Chat interativo para tirar dúvidas jurídicas</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span>Encaminhamento opcional a advogados OAB</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="#analisador" class="block w-full text-center py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
+                            Analisar Contrato Grátis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Plano Essencial Advogados -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-navy-700 text-xs font-bold uppercase tracking-wider mb-4">
+                            Advocacia • Essencial
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900">Plano Essencial</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-navy-900">R$ 149,00</span>
+                            <span class="text-sm text-slate-500 font-medium">/mês</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mt-2">
+                            Licenciamento de infraestrutura tecnológica para advogados autônomos.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-700 border-t border-slate-100 pt-6">
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-600">Acesso à plataforma</span>
+                                <span class="font-bold text-emerald-600"><i class="fa-solid fa-check mr-1"></i> Sim</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-600">Painel de análise documental</span>
+                                <span class="font-bold text-emerald-600"><i class="fa-solid fa-check mr-1"></i> Sim</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-600">Ferramentas de organização</span>
+                                <span class="font-semibold text-navy-900">Básicas</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-600">Perfil profissional</span>
+                                <span class="font-semibold text-navy-900">Padrão</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-600">Relatórios</span>
+                                <span class="font-semibold text-navy-900">Básicos</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <button onclick="abrirModalPlano('Plano Essencial (R$ 149,00/mês)')" class="w-full py-3.5 px-5 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white font-bold text-sm transition-colors">
+                            Contratar Plano Essencial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Plano VIP Advogados -->
+                <div class="bg-navy-900 text-white rounded-3xl border-2 border-amber-400 p-8 shadow-xl flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-6 bg-amber-400 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+                        Recursos Ampliados
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
+                            Advocacia • VIP
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl text-white">Plano VIP</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-amber-400">R$ 299,00</span>
+                            <span class="text-sm text-slate-300 font-medium">/mês</span>
+                        </div>
+                        <p class="text-sm text-slate-300 mt-2">
+                            Ferramentas avançadas de organização documental e relatórios personalizados.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm text-slate-200 border-t border-slate-800 pt-6">
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">Acesso à plataforma</span>
+                                <span class="font-bold text-emerald-400"><i class="fa-solid fa-check mr-1"></i> Sim</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">Painel de análise documental</span>
+                                <span class="font-bold text-emerald-400"><i class="fa-solid fa-check mr-1"></i> Sim</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">Ferramentas de organização</span>
+                                <span class="font-bold text-amber-300">Avançadas</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">Perfil profissional</span>
+                                <span class="font-bold text-amber-300">Recursos ampliados</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">Relatórios</span>
+                                <span class="font-bold text-amber-300">Personalizados</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <button onclick="abrirModalPlano('Plano VIP (R$ 299,00/mês)')" class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm transition-colors shadow-lg shadow-amber-500/20">
+                            Contratar Plano VIP
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-center text-xs text-slate-500 max-w-3xl mx-auto mt-8 leading-relaxed">
+                * Licenciamento exclusivo de infraestrutura tecnológica, sem interferência na fixação de honorários advocatícios, sem participação em resultados e em estrita observância ao Código de Ética e Disciplina da OAB.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 7. COMPROMISSO ÉTICO OAB & LGPD ==================== -->
+    <section id="etica-lgpd" class="py-16 bg-white border-t border-slate-200 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <!-- Ética OAB -->
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">
+                            <i class="fa-solid fa-scale-balanced text-amber-400"></i> Provimento nº 205/2021 — Conselho Federal da OAB
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-navy-900">
+                            Caráter Informativo e Respeito à Advocacia
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            O <strong>SimplificaContrato.com.br</strong> atua como instrumento complementar de democratização da informação jurídica. Os diagnósticos apresentados pela Inteligência Artificial possuem <strong>caráter exclusivamente informativo e preliminar</strong>, não constituindo parecer jurídico definitivo nem substituindo a consulta individualizada a um advogado regularmente inscrito na OAB.
+                        </p>
+                    </div>
+
+                    <!-- LGPD -->
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">
+                            <i class="fa-solid fa-shield-halved"></i> Lei nº 13.709/2018 — LGPD
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-navy-900">
+                            Privacidade e Proteção de Dados Pessoais
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            O tratamento dos documentos submetidos observa os princípios da finalidade, adequação, necessidade, transparência e segurança previstos na Lei Geral de Proteção de Dados (LGPD). Recomendamos que, ao testar contratos reais, você omita dados pessoais sensíveis como CPF, RG e endereços completos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER INSTITUCIONAL & CRÉDITOS ACADÊMICOS ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-800 border border-slate-700 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl text-white">Simplifica<span class="text-blue-400">Contrato</span><span class="text-xs text-amber-400">.com.br</span></span>
+                        <p class="text-xs text-slate-400">Inteligência Artificial e Acesso à Informação Jurídica</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-5 text-xs font-medium">
+                    <a href="#analisador" class="hover:text-white transition-colors">Analisador IA</a>
+                    <a href="#como-funciona" class="hover:text-white transition-colors">Como Funciona</a>
+                    <a href="#eixos" class="hover:text-white transition-colors">Os 3 Eixos</a>
+                    <a href="#planos" class="hover:text-white transition-colors">Planos Advocacia</a>
+                    <a href="#etica-lgpd" class="hover:text-white transition-colors">Ética & LGPD</a>
+                </div>
+            </div>
+
+            <!-- Créditos Acadêmicos -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-2.5 text-xs sm:text-sm">
+                <p class="font-display font-bold text-white">
+                    SimplificaContrato — Inteligência Artificial e Acesso à Informação Jurídica na Desmistificação de Contratos de Adesão e Instrumentos de Confissão de Dívida
+                </p>
+                <p class="text-slate-300">
+                    <strong class="text-amber-400">Instituição:</strong> Curso de Direito — Faculdade Serra Dourada (Lorena – SP, 2026) • Disciplina: Experiência Aplicada em Contratos
+                </p>
+                <p class="text-slate-300 leading-relaxed">
+                    <strong class="text-blue-400">Autores:</strong> Ana Luiza Barboza Dias Netto, João Gabriel Silva de Oliveira e Moreira, Maria Eduarda Silva dos Santos, Thales José Láua Reis e Toni Angelo
+                </p>
+                <p class="text-slate-300">
+                    <strong class="text-emerald-400">Orientação:</strong> Prof. Lucca Ferri Novaes Aranda Latrofe
+                </p>
+            </div>
+
+            <!-- Aviso Legal Obrigatório -->
+            <div class="text-center text-xs text-slate-500 max-w-4xl mx-auto leading-relaxed space-y-2">
+                <p>
+                    <strong>Aviso Legal:</strong> O SimplificaContrato.com.br é uma plataforma de apoio informacional e educação jurídica baseada em Inteligência Artificial. As análises geradas não substituem a orientação, o parecer técnico ou a atuação privativa de advogado inscrito na Ordem dos Advogados do Brasil (OAB).
+                </p>
+                <p>© 2026 SimplificaContrato.com.br — Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: ENCAMINHAMENTO ÉTICO OAB & PLANOS ==================== -->
+    <div id="modal-oab" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative">
+            <button onclick="fecharModalOAB()" aria-label="Fechar modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div>
+                    <span id="modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Conexão Ética • Provimento 205/2021 OAB</span>
+                    <h3 id="modal-titulo" class="font-display font-extrabold text-xl text-navy-900">Encaminhar para Advogado OAB</h3>
+                </div>
+            </div>
+
+            <p id="modal-descricao" class="text-sm text-slate-600 leading-relaxed">
+                Respeitando sua liberdade de escolha e as normas éticas da advocacia, solicite o encaminhamento deste diagnóstico preliminar a um advogado regularmente inscrito na OAB para avaliação jurídica individualizada.
+            </p>
+
+            <form onsubmit="enviarSolicitacaoModal(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nome Completo</label>
+                    <input type="text" required placeholder="Digite seu nome completo" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-700">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Telefone</label>
+                        <input type="tel" required placeholder="(12) 99999-9999" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">E-mail</label>
+                        <input type="email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-700">
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-500 flex items-start gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-600 mt-0.5"></i>
+                    <span>Dados protegidos pela LGPD (Lei 13.709/2018), utilizados exclusivamente para este atendimento, sem captação indevida ou vínculo obrigatório.</span>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="fecharModalOAB()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-navy-900 hover:bg-navy-700 text-white font-bold text-sm shadow">
+                        Confirmar Solicitação
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mensagem de Sucesso -->
+            <div id="modal-sucesso" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-1.5">
+                <i class="fa-solid fa-circle-check text-3xl text-emerald-600"></i>
+                <p class="font-bold text-emerald-900 text-sm">Solicitação Registrada com Sucesso!</p>
+                <p class="text-xs text-emerald-700">Seu pedido foi encaminhado de forma ética e confidencial.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: INTEGRAÇÃO COM BACKEND FLASK ==================== -->
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Contador de caracteres em tempo real
+        const textareaContrato = document.getElementById('contrato-texto');
+        const contadorCaracteres = document.getElementById('contador-caracteres');
+        textareaContrato.addEventListener('input', () => {
+            contadorCaracteres.textContent = `${textareaContrato.value.length} caracteres`;
+        });
+
+        // Modelos Setoriais para Teste Rápido (Sem menção a casos pessoais)
+        const modelosSetoriais = {
+            bancario: `INSTRUMENTO PARTICULAR DE CONFISSÃO DE DÍVIDA E RENEGOCIAÇÃO BANCÁRIA
+
+CLÁUSULA 1ª - DO RECONHECIMENTO DE DÍVIDA: O DEVEDOR reconhece e confessa dever à INSTITUIÇÃO CREDORA a quantia líquida, certa e exigível de R$ 12.800,00, consolidando saldo devedor anterior, acrescido de multa moratória de 10%, comissão de permanência cumulada com juros remuneratórios de 4,5% ao mês e capitalização diária.
+
+CLÁUSULA 2ª - DA FORÇA EXECUTIVA: O presente instrumento constitui Título Executivo Extrajudicial nos termos do art. 784, inciso III e § 4º do Código de Processo Civil (Súmula 300 do STJ), autorizando o credor a promover diretamente a execução judicial e requerer a indisponibilidade de ativos financeiros via SISBAJUD (art. 854 do CPC) em caso de atraso de qualquer parcela.
+
+CLÁUSULA 3ª - DA AUSÊNCIA DE NOVAÇÃO: Fica pactuado que a presente renegociação não importa em novação da obrigação originária (art. 361 do Código Civil), mantendo-se íntegras as garantias anteriores.
+
+CLÁUSULA 4ª - DA ASSINATURA ELETRÔNICA: As partes conferem plena eficácia jurídica à assinatura eletrônica aposta neste instrumento digital, nos termos da Medida Provisória nº 2.200-2/2001.`,
+
+            educacional: `CONTRATO DE PRESTAÇÃO DE SERVIÇOS EDUCACIONAIS - ENSINO REGULAR
+
+CLÁUSULA 5ª, §§ 13 e 14 - DA INCLUSÃO ESCOLAR: A CONTRATADA reserva-se o direito de limitar o número de estudantes com deficiência por turma. Havendo necessidade de profissional de apoio escolar ou adaptações curriculares, os custos adicionais serão repassados integralmente ao CONTRATANTE.
+
+CLÁUSULA 9ª - DO PAGAMENTO CONJUNTO: O pagamento das parcelas da anuidade escolar e dos materiais didáticos exclusivos da instituição será efetuado de forma conjunta e indivisível, sendo vedada a quitação separada.
+
+CLÁUSULA 11ª, INCISO IV - DO INADIMPLEMENTO: Ocorrendo atraso superior a 30 (trinta) dias, o CONTRATANTE compromete-se a firmar Instrumento de Confissão de Dívida com força de título executivo extrajudicial (art. 784 do CPC).
+
+CLÁUSULA 15ª - DAS COMUNICAÇÕES DIGITAIS: As notificações de cobrança e aditivos contratuais enviados por meio eletrônico terão plena validade entre as partes.`,
+
+            saude: `CONTRATO DE ADESÃO - PLANO PRIVADO DE ASSISTÊNCIA À SAÚDE
+
+CLÁUSULA 3ª - DOS PRAZOS DE CARÊNCIA: O beneficiário cumprirá carência de 24 horas para urgência e emergência, 180 dias para consultas, exames e internações, e 300 dias para partos a termo, nos termos da Lei nº 9.656/1998.
+
+CLÁUSULA 8ª - DO REAJUSTE POR FAIXA ETÁRIA E SINISTRALIDADE: Além do reajuste anual autorizado pela ANS, a mensalidade sofrerá acréscimo de 85% ao atingir a faixa etária de 59 anos ou mais, sem demonstração prévia dos critérios atuariais.
+
+CLÁUSULA 12ª - DA RESCISÃO UNILATERAL: A operadora poderá rescindir unilateralmente o contrato a qualquer tempo, mediante aviso prévio de 10 dias, mesmo durante tratamento médico continuado ou internação hospitalar do beneficiário.`,
+
+            locacao: `CONTRATO DE LOCAÇÃO RESIDENCIAL URBANA
+
+CLÁUSULA 2ª - DO PRAZO E MULTA RESCISÓRIA: O prazo da locação é de 30 (trinta) meses. Caso o LOCATÁRIO devolva o imóvel antes do término, pagará multa integral correspondente a 3 (três) meses de aluguel vigente, independentemente do tempo já cumprido do contrato.
+
+CLÁUSULA 6ª - DAS BENFEITORIAS: As benfeitorias necessárias e úteis introduzidas pelo LOCATÁRIO, ainda que autorizadas, incorporar-se-ão ao imóvel sem direito a qualquer indenização ou retenção.
+
+CLÁUSULA 9ª - DA GARANTIA LOCATÍCIA: O LOCATÁRIO apresenta concomitantemente fiador com imóvel quitado e depósito caução equivalente a 3 (três) meses de aluguel.`
+        };
+
+        // Carregar Modelo Setorial no Textarea
+        function carregarModelo(chave) {
+            const texto = modelosSetoriais[chave];
+            if (!texto) return;
+
+            textareaContrato.value = texto;
+            contadorCaracteres.textContent = `${texto.length} caracteres`;
+            document.getElementById('upload-status').classList.add('hidden');
+
+            document.querySelectorAll('.modelo-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-amber-400', 'bg-slate-800');
+            });
+            document.getElementById(`btn-mod-${chave}`).classList.add('ring-2', 'ring-amber-400', 'bg-slate-800');
+
+            analisarContratoComIA();
+        }
+
+        // Seleção de arquivo: a extração real de PDF/DOCX/TXT é feita no Flask.
+        function processarArquivoUpload(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const statusEl=document.getElementById('upload-status'); statusEl.classList.remove('hidden'); statusEl.classList.add('flex');
+            document.getElementById('upload-filename').textContent=`${file.name} selecionado. Clique em Analisar Contrato com IA para enviar ao servidor.`;
+            if (file.name.toLowerCase().endsWith('.txt')) {
+                const reader=new FileReader(); reader.onload=e=>{textareaContrato.value=e.target.result;contadorCaracteres.textContent=`${textareaContrato.value.length} caracteres`;}; reader.readAsText(file);
+            }
+        }
+
+        // Limpar Analisador
+        function limparAnalisador() {
+            textareaContrato.value = '';
+            document.getElementById('arquivo-upload').value = '';
+            historicoChat = [];
+            contadorCaracteres.textContent = '0 caracteres';
+            document.getElementById('upload-status').classList.add('hidden');
+            document.getElementById('estado-resultado').classList.add('hidden');
+            document.getElementById('estado-loading').classList.add('hidden');
+            document.getElementById('estado-erro').classList.add('hidden');
+            document.getElementById('estado-vazio').classList.remove('hidden');
+            document.querySelectorAll('.modelo-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-amber-400', 'bg-slate-800');
+            });
+            window.contratoAnalisadoAtual = '';
+            window.diagnosticoAtual = null;
+        }
+
+        // Função Auxiliar: Fetch com Exponential Backoff para Gemini API
+        async function fetchGeminiWithRetry(url, payload, maxRetries = 4) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (err) {
+                    if (attempt === maxRetries) throw err;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // ==================== ANÁLISE INTEGRADA AO FLASK ====================
+        async function analisarContratoComIA() {
+            const textoContrato = textareaContrato.value.trim();
+            const arquivo = document.getElementById('arquivo-upload').files[0];
+            if (!textoContrato && !arquivo) {
+                textareaContrato.focus();
+                textareaContrato.classList.add('ring-2', 'ring-rose-500');
+                setTimeout(() => textareaContrato.classList.remove('ring-2', 'ring-rose-500'), 1500);
+                return;
+            }
+            document.getElementById('estado-vazio').classList.add('hidden');
+            document.getElementById('estado-resultado').classList.add('hidden');
+            document.getElementById('estado-erro').classList.add('hidden');
+            document.getElementById('estado-loading').classList.remove('hidden');
+            const btn = document.getElementById('btn-analisar'); btn.disabled = true;
+            try {
+                const fd = new FormData();
+                if (arquivo) fd.append('file', arquivo);
+                else fd.append('contract', textoContrato);
+                const response = await fetch('/api/analyze', { method: 'POST', body: fd });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Falha na análise.');
+                const diagnostico = data.diagnostico || data.result;
+                if (typeof diagnostico === 'string') throw new Error('O servidor retornou relatório em texto. Atualize o app.py para a versão integrada fornecida.');
+                window.contratoAnalisadoAtual = data.contract_text || textoContrato;
+                window.diagnosticoAtual = diagnostico;
+                renderizarDiagnosticoIA(diagnostico);
+            } catch (error) {
+                document.getElementById('estado-loading').classList.add('hidden');
+                document.getElementById('estado-erro').classList.remove('hidden');
+                const msg = document.getElementById('estado-erro').querySelector('p');
+                if (msg) msg.textContent = error.message;
+            } finally { btn.disabled = false; }
+        }
+
+        // Renderiza o Diagnóstico Retornado pelo Gemini
+        function renderizarDiagnosticoIA(dados) {
+            document.getElementById('estado-loading').classList.add('hidden');
+            document.getElementById('estado-resultado').classList.remove('hidden');
+
+            document.getElementById('res-categoria').textContent = dados.categoria || "Diagnóstico Jurídico IA";
+            document.getElementById('res-titulo').textContent = dados.tituloDocumento || "Análise do Contrato";
+            document.getElementById('res-resumo').textContent = dados.resumoCidadao;
+
+            // Contadores para os badges
+            const qtdVermelho = dados.clausulas.filter(c => c.nivel === 'vermelho').length;
+            const qtdAmarelo = dados.clausulas.filter(c => c.nivel === 'amarelo').length;
+            const qtdVerde = dados.clausulas.filter(c => c.nivel === 'verde').length;
+
+            const badgesEl = document.getElementById('res-badges');
+            badgesEl.innerHTML = '';
+            if (qtdVermelho > 0) {
+                badgesEl.innerHTML += `<span class="px-2.5 py-1 rounded-lg border bg-rose-100 text-rose-800 border-rose-200">${qtdVermelho} Crítico${qtdVermelho > 1 ? 's' : ''}</span>`;
+            }
+            if (qtdAmarelo > 0) {
+                badgesEl.innerHTML += `<span class="px-2.5 py-1 rounded-lg border bg-amber-100 text-amber-800 border-amber-200">${qtdAmarelo} Atenção</span>`;
+            }
+            if (qtdVerde > 0) {
+                badgesEl.innerHTML += `<span class="px-2.5 py-1 rounded-lg border bg-emerald-100 text-emerald-800 border-emerald-200">${qtdVerde} Regular${qtdVerde > 1 ? 'es' : ''}</span>`;
+            }
+
+            // Renderiza cards do semáforo (ordenando vermelho -> amarelo -> verde)
+            const ordem = { vermelho: 1, amarelo: 2, verde: 3 };
+            const clausulasOrdenadas = [...dados.clausulas].sort((a, b) => (ordem[a.nivel] || 9) - (ordem[b.nivel] || 9));
+
+            const containerClausulas = document.getElementById('res-clausulas');
+            containerClausulas.innerHTML = clausulasOrdenadas.map(c => {
+                const tema = {
+                    vermelho: {
+                        bg: "bg-rose-50/90 border-rose-200",
+                        dot: "bg-rose-500",
+                        tag: "text-rose-700",
+                        lei: "bg-rose-100 text-rose-800"
+                    },
+                    amarelo: {
+                        bg: "bg-amber-50/90 border-amber-200",
+                        dot: "bg-amber-500",
+                        tag: "text-amber-800",
+                        lei: "bg-amber-100 text-amber-900"
+                    },
+                    verde: {
+                        bg: "bg-emerald-50/80 border-emerald-200",
+                        dot: "bg-emerald-500",
+                        tag: "text-emerald-700",
+                        lei: "bg-emerald-100 text-emerald-800"
+                    }
+                }[c.nivel] || {
+                    bg: "bg-slate-50 border-slate-200",
+                    dot: "bg-slate-500",
+                    tag: "text-slate-700",
+                    lei: "bg-slate-200 text-slate-800"
+                };
+
+                return `
+                    <div class="p-4 rounded-2xl border ${tema.bg} space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${tema.tag}">
+                                <span class="w-2.5 h-2.5 rounded-full ${tema.dot}"></span>
+                                ${c.tag}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${tema.lei}">
+                                ${c.fundamentoLegal}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-navy-900">${c.tituloClausula}</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.explicacaoSimples}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Inicializa o Chat Contextual
+            const chatMsgs = document.getElementById('chat-mensagens');
+            chatMsgs.innerHTML = `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-slate-700">
+                    <span class="font-bold text-navy-700 block mb-0.5"><i class="fa-solid fa-robot text-amber-500 mr-1"></i> Assistente SimplificaContrato:</span>
+                    Leitura concluída! Você pode clicar em uma das perguntas sugeridas abaixo ou digitar qualquer dúvida sobre as cláusulas deste documento.
+                </div>
+            `;
+
+            const sugestoesEl = document.getElementById('chat-sugestoes');
+            sugestoesEl.innerHTML = (dados.perguntasSugeridas || []).map(perg => `
+                <button type="button" onclick="usarPerguntaSugerida('${perg.replace(/'/g, "\\'")}')" class="text-[11px] bg-white hover:bg-blue-50 text-navy-700 border border-slate-300 px-2.5 py-1 rounded-lg transition-colors text-left">
+                    ${perg}
+                </button>
+            `).join('');
+        }
+
+        // ==================== CHAT INTEGRADO AO FLASK ====================
+        let historicoChat = [];
+        function usarPerguntaSugerida(pergunta) {
+            document.getElementById('chat-input').value = pergunta;
+            processarPerguntaChatReal(pergunta);
+        }
+        function enviarPerguntaChatIA(event) {
+            event.preventDefault();
+            const pergunta = document.getElementById('chat-input').value.trim();
+            if (pergunta) processarPerguntaChatReal(pergunta);
+        }
+        async function processarPerguntaChatReal(pergunta) {
+            const chatMsgs = document.getElementById('chat-mensagens');
+            const input = document.getElementById('chat-input');
+            const btn = document.getElementById('btn-enviar-chat');
+            if (!window.contratoAnalisadoAtual) { alert('Analise um contrato antes de fazer perguntas.'); return; }
+            input.value = ''; btn.disabled = true;
+            const user = document.createElement('div'); user.className='bg-navy-900 text-white rounded-xl p-2.5 ml-8 text-right'; user.textContent=pergunta; chatMsgs.appendChild(user);
+            const loading = document.createElement('div'); loading.className='bg-white border border-slate-200 rounded-xl p-2.5 mr-8 text-slate-500 italic'; loading.textContent='Consultando o contrato...'; chatMsgs.appendChild(loading);
+            try {
+                const response = await fetch('/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contract:window.contratoAnalisadoAtual,question:pergunta,history:historicoChat})});
+                const data = await response.json(); if(!response.ok) throw new Error(data.error || 'Falha no chat.');
+                loading.remove(); const answer=document.createElement('div'); answer.className='bg-white border border-blue-200 rounded-xl p-3 mr-6 text-slate-800 shadow-sm leading-relaxed'; answer.textContent=data.answer; chatMsgs.appendChild(answer);
+                historicoChat.push({role:'user',content:pergunta},{role:'assistant',content:data.answer}); historicoChat=historicoChat.slice(-8);
+            } catch(error) { loading.textContent=error.message; loading.classList.add('text-rose-600'); }
+            finally { btn.disabled=false; chatMsgs.scrollTop=chatMsgs.scrollHeight; }
+        }
+
+        // ==================== MODAL ÉTICO OAB & PLANOS ====================
+        function abrirModalOAB() {
+            document.getElementById('modal-tag').textContent = "Conexão Ética • Provimento 205/2021 OAB";
+            document.getElementById('modal-titulo').textContent = "Encaminhar para Advogado OAB";
+            document.getElementById('modal-descricao').textContent = "Respeitando sua liberdade de escolha e as normas éticas da advocacia, solicite o encaminhamento deste diagnóstico preliminar a um advogado regularmente inscrito na OAB para avaliação técnica individualizada.";
+            document.getElementById('modal-sucesso').classList.add('hidden');
+            const modal = document.getElementById('modal-oab');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function abrirModalPlano(nomePlano) {
+            document.getElementById('modal-tag').textContent = "Licenciamento de Software Jurídico";
+            document.getElementById('modal-titulo').textContent = nomePlano;
+            document.getElementById('modal-descricao').textContent = "Informe seus dados profissionais (com número de inscrição na OAB) para ativar o licenciamento da infraestrutura tecnológica SimplificaContrato.com.br.";
+            document.getElementById('modal-sucesso').classList.add('hidden');
+            const modal = document.getElementById('modal-oab');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalOAB() {
+            const modal = document.getElementById('modal-oab');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function enviarSolicitacaoModal(event) {
+            event.preventDefault();
+            document.getElementById('modal-sucesso').classList.remove('hidden');
+            setTimeout(() => {
+                fecharModalOAB();
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
